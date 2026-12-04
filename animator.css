@@ -215,119 +215,33 @@ html, body { width: 100%; height: 100%; overflow: hidden; }
   pointer-events: none;
 }
 
-/* ── Problem 12: large calendar + analog clock icons ─────────────────────── */
+/* ── Collision bumper overlay (same world box as the canvas) ─────────────── */
 
-.time-icons {
+.bumper-layer {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 5;
+  inset: 0;
+  z-index: 3;
   display: flex;
-  gap: 18px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
 }
 
-.cal-icon {
-  width: 132px;
-  border-radius: 14px;
-  overflow: hidden;
-  background: #f4efe6;
-  color: #1a1a2e;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-  border: 1px solid #d8cbb6;
-  text-align: center;
-  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+.bumper-svg {
+  overflow: visible;
 }
 
-.cal-month {
-  padding: 8px 0 6px;
-  background: linear-gradient(180deg, #c45c4a 0%, #a94436 100%);
-  color: #fff7f0;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+.bumper-track {
+  stroke: rgba(196, 163, 90, 0.28);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 
-.cal-day {
-  padding: 8px 0 0;
-  font-size: 56px;
-  line-height: 1;
-  font-weight: 700;
-  color: #1c2438;
-}
-
-.cal-weekday {
-  padding: 4px 8px 0;
-  font-size: 13px;
-  font-weight: 600;
-  color: #4a5568;
-}
-
-.cal-year {
-  padding: 2px 8px 10px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: #7a8496;
-}
-
-.clock-icon {
-  width: 140px;
-  height: 140px;
-  border-radius: 50%;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-}
-
-.clock-face {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.clock-rim {
-  fill: #2a3148;
-  stroke: #c4a35a;
+.bumper-puck {
+  stroke: rgba(255, 255, 255, 0.55);
   stroke-width: 2.5;
-}
-
-.clock-dial {
-  fill: #f7f1e6;
-}
-
-.clock-mark {
-  stroke: #2a3148;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.clock-hand-hour {
-  stroke: #1c2438;
-  stroke-linecap: round;
-}
-
-.clock-hand-minute {
-  stroke: #3a4660;
-  stroke-linecap: round;
-}
-
-.clock-hand-second {
-  stroke: #c45c4a;
-  stroke-linecap: round;
-}
-
-.clock-hub {
-  fill: #c45c4a;
-  stroke: #1c2438;
-  stroke-width: 0.8;
-}
-
-@media (max-width: 720px) {
-  .time-icons {
-    top: 10px;
-    right: 10px;
-    gap: 10px;
-    transform: scale(0.78);
-    transform-origin: top right;
-  }
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
 }
 
